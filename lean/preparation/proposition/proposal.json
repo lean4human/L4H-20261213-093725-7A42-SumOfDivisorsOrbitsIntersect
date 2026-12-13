@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $t$, let $\\sigma(t)=\\sum_{d\\mid t} d$ be the sum of its positive divisors.",
+      "id": "divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\sigma_1(t)=\\sigma(t)$ and $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$ for $k\\geq 1$.",
+      "id": "iteration",
+      "lean_fragment": "(ArithmeticFunction.sigma 1)^[i] m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do the orbits of any two starting integers $m,n\\geq 2$ intersect?",
+      "id": "starting-values",
+      "lean_fragment": "∀ (m n : ℕ), 2 ≤ m → 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, are there positive integers $i,j$ with $\\sigma_i(m)=\\sigma_j(n)$?",
+      "id": "shared-value",
+      "lean_fragment": "∃ (i j : ℕ), (ArithmeticFunction.sigma 1)^[i] m = (ArithmeticFunction.sigma 1)^[j] n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21a617cd331830281b4aaacf9ebe38d91706ccb1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the full pairwise intersection question for starting values greater than one. It accepts either a proof for all such pairs or a disproof establishing a pair whose orbits stay disjoint.",
+      "credit": "Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported the numerical experiments of John L. Selfridge and others. Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro explicitly stated the domain. Graeme L. Cohen and Herman J. J. te Riele later tested orbit intersections by finite computation.",
+      "motivation": "Once two sum-of-divisors orbits share a value, their subsequent terms agree from that value onward. The conjecture asks whether every pair of starting values greater than one eventually shares a value, possibly at different steps.",
+      "statement": "For a positive integer $t$, let $\\sigma(t)=\\sum_{d\\mid t} d$ be the sum of its positive divisors. Define $\\sigma_1(t)=\\sigma(t)$ and $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$ for $k\\geq 1$. Do the orbits of any two starting integers $m,n\\geq 2$ intersect? In other words, are there positive integers $i,j$ with $\\sigma_i(m)=\\sigma_j(n)$?",
+      "title": "Van Wijngaarden’s conjecture on the intersection of sum-of-divisors orbits"
+    },
+    "zh": {
+      "contribution": "Lean 声明确切表达了所有大于一的起点之间的两两相交问题。可以证明任意一对轨道都会相交，也可以证明存在一对始终不相交的轨道来否证猜想。",
+      "credit": "阿德里安·范·韦恩加登提出猜想。保罗·埃尔德什记载了猜想，并转述约翰·塞尔弗里奇等人的数值实验。埃尔德什、安德鲁·格兰维尔、卡尔·波默兰斯和克劳迪娅·斯皮罗明确写出了起点范围。格雷姆·科恩和赫尔曼·特里勒随后以有限计算检验了轨道相交。",
+      "motivation": "两条约数和轨道一旦取到同一个值，从该值起就逐项相同。猜想问的是，两个起点都大于一时，两条轨道是否一定会取到同一个值，两边所用步数可以不同。",
+      "statement": "对正整数 $t$，记 $\\sigma(t)=\\sum_{d\\mid t} d$ 为 $t$ 的所有正约数之和。令 $\\sigma_1(t)=\\sigma(t)$，并对 $k\\geq 1$ 令 $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$。从任意两个整数 $m,n\\geq 2$ 出发的轨道是否一定相交？也就是说，是否一定存在正整数 $i,j$，使得 $\\sigma_i(m)=\\sigma_j(n)$？",
+      "title": "范·韦恩加登的约数和迭代轨道相交猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093725-7A42-SumOfDivisorsOrbitsIntersect",
+  "review_scope": {
+    "boundary_cases": "The lower edge two is included. Equal starts meet after one step on each side. Starting values zero and one are outside the quantified obligations. If either intersection index is zero, shifting both by one produces two positive indices.",
+    "correspondence": {
+      "conclusion": "For each eligible pair, the target asserts equality between one iterate of the first start and one iterate of the second start, with independent indices chosen for that pair.",
+      "correspondence": "Positive indices are natural indices. If natural indices give equality, apply the divisor-sum function to both sides once to obtain equality at their successors. This yields equivalence for proofs and for disproofs.",
+      "definitions": "ArithmeticFunction.sigma 1 is the sum of first powers of all positive divisors. Function iteration composes this same map repeatedly, giving the first-step definition and the recurrence in both languages.",
+      "hypotheses": "Each of the two independent natural starting values is required to be at least two. The question for distinct starts extends to equal starts by taking one step on both sides.",
+      "reviewer": "site-review-OfswjQpFYNG00lS7vnIOKBL0KL9eo1cJaRLthe_I-L8",
+      "scope": "The frozen proposition represents the full indexed E412. The historical wording has an implicit domain issue. Extending it to positive starts including one is false, because the orbit of one is constant and the iterates of two stay greater than one. The 1990 statement explicitly supplies the boundary for the nontrivial question.",
+      "source_statement": "Erdős 1979 §1 p. 71 records the question for distinct starting integers and indexes the terms from one. Erdős et al. 1990 §1 p. 169 (vi) explicitly quantify over both starts greater than one. Erdős Problems 412 uses that same domain and asks for a shared iterate at possibly different steps."
+    },
+    "dependencies": "The target imports Mathlib for the divisor-power sum, function iteration and natural-number arithmetic. The pinned Formal Conjectures declaration provides a statement cross-check and ends in sorry. The cited status record lists the conjecture as open.",
+    "domains": "The iterate is a natural-number endomap. Its admissible inputs start at two, and every later value stays in that set since a number greater than one has the distinct divisors one and itself. The two step indices range independently over the naturals.",
+    "nonvacuity": "All pairs of integers at least two are admissible. For the pair two and three, two steps from two and one step from three both give four. A disproof on the same domain requires a pair unequal at every pair of indices.",
+    "preparer": "site-publication-21a617cd331830281b4aaacf9ebe38d91706ccb1",
+    "reviewer": "site-review-OfswjQpFYNG00lS7vnIOKBL0KL9eo1cJaRLthe_I-L8",
+    "source_sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b",
+    "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adriaan van Wijngaarden"
+    ],
+    "locator": "Erdős, Some unconventional problems in number theory (1979), section 1, p. 71, paragraph immediately after definition (1).",
+    "path": "README.md",
+    "prior_credit": "Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported John L. Selfridge’s numerical evidence. Graeme L. Cohen and Herman J. J. te Riele published computations of orbit intersections within finite ranges.",
+    "revision": "21a617cd331830281b4aaacf9ebe38d91706ccb1",
+    "sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b"
+  },
+  "source_digest": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b",
+  "sources": {
+    "README.md": {
+      "sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (m n : ℕ), 2 ≤ m → 2 ≤ n →\n  ∃ (i j : ℕ), (ArithmeticFunction.sigma 1)^[i] m = (ArithmeticFunction.sigma 1)^[j] n\n)\n",
+    "state": "preparing",
+    "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1"
+  },
+  "target_id": "proposition"
+}
