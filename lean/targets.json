@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093725-7A42-SumOfDivisorsOrbitsIntersect",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1",
+      "source": {
+        "revision": "43843130eb03ad4c16146c29f30373700146b16f",
+        "path": "README.md",
+        "sha256": "787a8b7f3e953d862da7b10ff3138c103d1251836a67ed69225472728b827caa",
+        "authors": [
+          "Adriaan van Wijngaarden"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory (1979), section 1, p. 71, paragraph immediately after definition (1).",
+        "prior_credit": "Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported John L. Selfridge’s numerical evidence. Graeme L. Cohen and Herman J. J. te Riele published computations of orbit intersections within finite ranges."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $t$, let $\\sigma(t)=\\sum_{d\\mid t} d$ be the sum of its positive divisors. Define $\\sigma_1(t)=\\sigma(t)$ and $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$ for $k\\geq 1$. Do the orbits of any two starting integers $m,n\\geq 2$ intersect? In other words, are there positive integers $i,j$ with $\\sigma_i(m)=\\sigma_j(n)$?",
+          "title": "Van Wijngaarden’s conjecture on the intersection of sum-of-divisors orbits",
+          "value": "A single equality between two iterates makes both sequences agree from that point onward. A formal statement makes it possible to verify either a universal meeting theorem or a pair of starting values whose orbits remain disjoint."
+        },
+        "zh": {
+          "statement": "对正整数 $t$，记 $\\sigma(t)=\\sum_{d\\mid t} d$ 为 $t$ 的所有正约数之和。令 $\\sigma_1(t)=\\sigma(t)$，并对 $k\\geq 1$ 令 $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$。从任意两个整数 $m,n\\geq 2$ 出发的轨道是否一定相交？也就是说，是否一定存在正整数 $i,j$，使得 $\\sigma_i(m)=\\sigma_j(n)$？",
+          "title": "范·韦恩加登的约数和迭代轨道相交猜想",
+          "value": "两条轨道一旦取到同一个值，从该值起就会逐项相同。形式化命题可以核验适用于所有起点的相交证明，也可以核验两条始终不相交的轨道所给出的反例。"
+        }
+      }
+    }
+  }
 }
