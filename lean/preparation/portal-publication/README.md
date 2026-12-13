@@ -14,7 +14,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Adriaan van Wijngaarden posed the conjecture in the early 1950s, as reported by Paul Erdős in Some unconventional problems in number theory (1979), section 1, page 71, immediately after definition (1). It is indexed as Erdős Problem 412.
+    Adriaan van Wijngaarden posed the conjecture in the early 1950s. Paul Erdős recorded it in Some unconventional problems in number theory (1979), section 1, page 71, in the paragraph immediately after definition (1). That paragraph asks whether the two orbits meet for distinct integer starting values and gives no explicit lower bound. The statement here uses the domain of Erdős Problem 412. Both starting values are greater than one, as stated explicitly by Erdős, Granville, Pomerance, and Spiro in On the Normal Behavior of the Iterates of Some Arithmetic Functions (1990), page 169, statement (vi).
 
 ## Definitions and assumptions
 
@@ -28,7 +28,7 @@ Location: Erdős, Some unconventional problems in number theory (1979), section 
 
 Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported John L. Selfridge’s numerical evidence. Graeme L. Cohen and Herman J. J. te Riele published computations of orbit intersections within finite ranges.
 
-Previous manuscript commit: `43843130eb03ad4c16146c29f30373700146b16f`
+Previous manuscript commit: `7906a0614737edce16506a025a0f2d88f54c6312`
 
 ## 中文题名
 
@@ -44,4 +44,4 @@ Previous manuscript commit: `43843130eb03ad4c16146c29f30373700146b16f`
 
 ## 中文来源说明
 
-阿德里安·范·韦恩加登于 20 世纪 50 年代初提出此猜想。保罗·埃尔德什在 1979 年论文《数论中的一些非常规问题》第 1 节第 71 页定义式 (1) 后记载了这个问题。Erdős Problems 将其编为第 412 题。
+阿德里安·范·韦恩加登于 20 世纪 50 年代初提出此猜想。保罗·埃尔德什在 1979 年论文《数论中的一些非常规问题》第 1 节第 71 页定义式 (1) 后记载了这个问题。该段询问从不同整数出发的轨道是否相交，未明写起点下界。本题采用 Erdős Problems 第 412 题的取值范围。两个起点均大于一，这一条件见埃尔德什、格兰维尔、波默兰斯和斯皮罗 1990 年论文《若干算术函数迭代的正常行为》第 169 页的命题 (vi)。
