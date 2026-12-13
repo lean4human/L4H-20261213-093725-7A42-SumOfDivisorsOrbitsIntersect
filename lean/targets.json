@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1",
-      "source": {
-        "revision": "21a617cd331830281b4aaacf9ebe38d91706ccb1",
-        "path": "README.md",
-        "sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b",
-        "authors": [
-          "Adriaan van Wijngaarden"
-        ],
-        "locator": "Erdős, Some unconventional problems in number theory (1979), section 1, p. 71, paragraph immediately after definition (1).",
-        "prior_credit": "Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported John L. Selfridge’s numerical evidence. Graeme L. Cohen and Herman J. J. te Riele published computations of orbit intersections within finite ranges."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $t$, let $\\sigma(t)=\\sum_{d\\mid t} d$ be the sum of its positive divisors. Define $\\sigma_1(t)=\\sigma(t)$ and $\\sigma_{k+1}(t)=\\sigma(\\sigma_k(t))$ for $k\\geq 1$. Do the orbits of any two starting integers $m,n\\geq 2$ intersect? In other words, are there positive integers $i,j$ with $\\sigma_i(m)=\\sigma_j(n)$?",
@@ -35,7 +23,43 @@
           "title": "范·韦恩加登的约数和迭代轨道相交猜想",
           "value": "两条轨道一旦取到同一个值，从该值起就会逐项相同。形式化命题可以核验适用于所有起点的相交证明，也可以核验两条始终不相交的轨道所给出的反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The lower edge two is included. Equal starts meet after one step on each side. Starting values zero and one are outside the quantified obligations. If either intersection index is zero, shifting both by one produces two positive indices.",
+        "correspondence": {
+          "conclusion": "For each eligible pair, the target asserts equality between one iterate of the first start and one iterate of the second start, with independent indices chosen for that pair.",
+          "correspondence": "Positive indices are natural indices. If natural indices give equality, apply the divisor-sum function to both sides once to obtain equality at their successors. This yields equivalence for proofs and for disproofs.",
+          "definitions": "ArithmeticFunction.sigma 1 is the sum of first powers of all positive divisors. Function iteration composes this same map repeatedly, giving the first-step definition and the recurrence in both languages.",
+          "hypotheses": "Each of the two independent natural starting values is required to be at least two. The question for distinct starts extends to equal starts by taking one step on both sides.",
+          "reviewer": "site-review-OfswjQpFYNG00lS7vnIOKBL0KL9eo1cJaRLthe_I-L8",
+          "scope": "The frozen proposition represents the full indexed E412. The historical wording has an implicit domain issue. Extending it to positive starts including one is false, because the orbit of one is constant and the iterates of two stay greater than one. The 1990 statement explicitly supplies the boundary for the nontrivial question.",
+          "source_statement": "Erdős 1979 §1 p. 71 records the question for distinct starting integers and indexes the terms from one. Erdős et al. 1990 §1 p. 169 (vi) explicitly quantify over both starts greater than one. Erdős Problems 412 uses that same domain and asks for a shared iterate at possibly different steps."
+        },
+        "dependencies": "The target imports Mathlib for the divisor-power sum, function iteration and natural-number arithmetic. The pinned Formal Conjectures declaration provides a statement cross-check and ends in sorry. The cited status record lists the conjecture as open.",
+        "domains": "The iterate is a natural-number endomap. Its admissible inputs start at two, and every later value stays in that set since a number greater than one has the distinct divisors one and itself. The two step indices range independently over the naturals.",
+        "evidence": {
+          "audit_sha256": "f8bc3baf319e110c20c9dd3c88da9cc540367b74874933879c9fa2f2273227ea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c3b2e52804409e214dcf76c7c9e968d53a92249f2f9e925c09c3fd68af54676"
+        },
+        "nonvacuity": "All pairs of integers at least two are admissible. For the pair two and three, two steps from two and one step from three both give four. A disproof on the same domain requires a pair unequal at every pair of indices.",
+        "preparer": "site-publication-21a617cd331830281b4aaacf9ebe38d91706ccb1",
+        "reviewer": "site-review-OfswjQpFYNG00lS7vnIOKBL0KL9eo1cJaRLthe_I-L8",
+        "source_sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b",
+        "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1"
+      },
+      "source": {
+        "authors": [
+          "Adriaan van Wijngaarden"
+        ],
+        "locator": "Erdős, Some unconventional problems in number theory (1979), section 1, p. 71, paragraph immediately after definition (1).",
+        "path": "README.md",
+        "prior_credit": "Adriaan van Wijngaarden proposed the conjecture. Paul Erdős recorded it and reported John L. Selfridge’s numerical evidence. Graeme L. Cohen and Herman J. J. te Riele published computations of orbit intersections within finite ranges.",
+        "revision": "21a617cd331830281b4aaacf9ebe38d91706ccb1",
+        "sha256": "5222cdcfbbe1f7c27be1d145bfca3b7e2a5050cc63a474b64e9e7b3701a8183b"
+      },
+      "state": "ready",
+      "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1"
     }
   }
 }
