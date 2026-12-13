@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "53b4baf6d203f6bd1188b6ee53f51595656df77b0b646807c1ecf4aaa971eab1",
       "source": {
-        "revision": "43843130eb03ad4c16146c29f30373700146b16f",
+        "revision": "7906a0614737edce16506a025a0f2d88f54c6312",
         "path": "README.md",
-        "sha256": "787a8b7f3e953d862da7b10ff3138c103d1251836a67ed69225472728b827caa",
+        "sha256": "5b58b823321cadd43940e97a3001670be78a764ef9c39af050d507b2cf944360",
         "authors": [
           "Adriaan van Wijngaarden"
         ],
